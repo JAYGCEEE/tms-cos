@@ -177,24 +177,24 @@ const formatStatus = (status: string) => {
 
                     <!-- Pagination -->
                     <div
-                        v-if="props.tasks.last_page > 1"
-                        class="mt-4 flex items-center justify-between"
+                        v-if="props.tasks.data.length > 0"
+                        class="mt-4 flex items-center justify-between border-t pt-4"
                     >
                         <div class="text-sm text-muted-foreground">
-                            Showing {{ props.tasks.from }} to {{ props.tasks.to }} of
-                            {{ props.tasks.total }} tasks
+                            Showing {{ props.tasks.from || 1 }} to {{ props.tasks.to || props.tasks.data.length }} of
+                            {{ props.tasks.total || props.tasks.data.length }} tasks
                         </div>
-                        <div class="flex gap-2">
+                        <div v-if="props.tasks.last_page > 1" class="flex gap-1">
                             <Link
                                 v-for="link in props.tasks.links"
                                 :key="link.label"
                                 :href="link.url || ''"
                                 :class="[
-                                    'px-3 py-1 rounded-md text-sm',
+                                    'px-3 py-1 rounded-md text-sm border',
                                     link.active
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'hover:bg-muted',
-                                    !link.url && 'opacity-50 cursor-not-allowed',
+                                        ? 'bg-primary text-primary-foreground border-primary'
+                                        : 'hover:bg-muted border-border',
+                                    !link.url && 'opacity-50 cursor-not-allowed pointer-events-none',
                                 ]"
                                 v-html="link.label"
                             />

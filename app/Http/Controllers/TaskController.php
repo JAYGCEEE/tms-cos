@@ -96,6 +96,7 @@ class TaskController extends Controller
             'status' => ['required', 'in:pending,in_progress,completed,cancelled'],
             'priority' => ['required', 'in:low,medium,high'],
             'due_date' => ['nullable', 'date'],
+            
         ]);
 
         $task->update($validated);

@@ -141,24 +141,24 @@ const getRoleBadgeVariant = (role: string) => {
 
                     <!-- Pagination -->
                     <div
-                        v-if="props.users.last_page > 1"
-                        class="mt-4 flex items-center justify-between"
+                        v-if="props.users.data.length > 0"
+                        class="mt-4 flex items-center justify-between border-t pt-4"
                     >
                         <div class="text-sm text-muted-foreground">
-                            Showing {{ props.users.from }} to {{ props.users.to }} of
-                            {{ props.users.total }} users
+                            Showing {{ props.users.from || 1 }} to {{ props.users.to || props.users.data.length }} of
+                            {{ props.users.total || props.users.data.length }} users
                         </div>
-                        <div class="flex gap-2">
+                        <div v-if="props.users.last_page > 1" class="flex gap-1">
                             <Link
                                 v-for="link in props.users.links"
                                 :key="link.label"
                                 :href="link.url || ''"
                                 :class="[
-                                    'px-3 py-1 rounded-md text-sm',
+                                    'px-3 py-1 rounded-md text-sm border',
                                     link.active
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'hover:bg-muted',
-                                    !link.url && 'opacity-50 cursor-not-allowed',
+                                        ? 'bg-primary text-primary-foreground border-primary'
+                                        : 'hover:bg-muted border-border',
+                                    !link.url && 'opacity-50 cursor-not-allowed pointer-events-none',
                                 ]"
                                 v-html="link.label"
                             />
